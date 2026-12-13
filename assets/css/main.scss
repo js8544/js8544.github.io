@@ -165,38 +165,79 @@ b, strong { font-weight: 600; }
   background: var(--miu-midnight);
   color: #FFFFFF;
   border-radius: 16px;
-  padding: 32px 24px;
+  padding: 28px 24px 30px;
   margin-bottom: 42px;
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  grid-template-areas:
+    "photo title"
+    "bio bio"
+    "actions actions";
+  column-gap: 18px;
+  row-gap: 18px;
+  align-items: center;
 }
 :root[data-shown-theme="dark"] .intro-hero {
   border: 1px solid rgba(232, 220, 200, 0.14);
 }
-@media (min-width: 720px) {
-  .intro-hero { padding: 44px 44px 40px; margin-bottom: 48px; }
+.intro-photo {
+  grid-area: photo;
+  width: 76px;
+  height: 88px;
+  object-fit: cover;
+  object-position: 50% 15%;
+  border-radius: 12px;
+  display: block;
+  margin: 0;
+  background: rgba(232, 220, 200, 0.12);
 }
 .intro-hero h1 {
-  margin: 0 0 14px;
+  grid-area: title;
+  margin: 0;
   font-size: 30px;
   line-height: 1.15;
   font-weight: 600;
   letter-spacing: -0.025em;
   color: #FFFFFF;
 }
-@media (min-width: 720px) { .intro-hero h1 { font-size: 38px; } }
 .intro-bio {
-  margin: 0 0 26px;
-  max-width: 58ch;
+  grid-area: bio;
+  margin: 0;
+  max-width: 54ch;
   font-size: 15.5px;
   line-height: 1.75;
   color: var(--miu-oat);
 }
-@media (min-width: 720px) { .intro-bio { font-size: 16px; } }
-
 .intro-actions {
+  grid-area: actions;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 14px 20px;
+  margin-top: 4px;
+}
+@media (min-width: 640px) {
+  .intro-hero {
+    padding: 40px 42px;
+    margin-bottom: 48px;
+    grid-template-columns: minmax(0, 1fr) 164px;
+    grid-template-areas:
+      "title photo"
+      "bio photo"
+      "actions photo";
+    column-gap: 36px;
+    row-gap: 14px;
+    align-items: start;
+  }
+  .intro-photo {
+    width: 164px;
+    height: 212px;
+    align-self: center;
+    border-radius: 12px;
+  }
+  .intro-hero h1 { font-size: 36px; }
+  .intro-bio { font-size: 15.5px; }
+  .intro-actions { margin-top: 8px; }
 }
 .btn-spark {
   display: inline-flex;
