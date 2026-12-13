@@ -1,24 +1,23 @@
 <!doctype html>
-<html lang="{{ page.lang | default: 'en' }}">
+<html lang="en">
 <head>
 {% include head.html %}
 </head>
 <body{% if page.url == '/' %} class="home"{% endif %}>
 <div class="wrap">
 <header class="site-nav">
-  <a href="/" class="brand" aria-label="{{ site.owner.name }}">
+  <a href="/" class="brand" aria-label="Jin Shang (尚晋)">
     <svg class="brand-mark" viewBox="0 0 1024 1024" aria-hidden="true">
       <rect width="1024" height="1024" rx="220" fill="#142247"/>
       <path d="M 652 252 V 596 C 652 722 564 786 448 786 C 378 786 322 756 290 710" fill="none" stroke="#EAFE67" stroke-width="144" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-    <span class="brand-name">{% include t.html en="Jin Shang" zh="尚晋" %}</span>
+    <span class="brand-name">Jin Shang <span class="brand-zh" lang="zh">(尚晋)</span></span>
   </a>
   <div class="nav-right">
-    <a href="/blog/" class="nav-link{% if page.url contains '/blog' or page.layout == 'post' %} is-active{% endif %}">{% include t.html en="Writing" zh="文章" %}</a>
-    <a href="/publications/" class="nav-link{% if page.url contains '/publications' %} is-active{% endif %}">{% include t.html en="Publications" zh="论文" %}</a>
+    <a href="/blog/" class="nav-link{% if page.url contains '/blog' or page.layout == 'post' %} is-active{% endif %}">Writing</a>
+    <a href="/publications/" class="nav-link{% if page.url contains '/publications' %} is-active{% endif %}">Publications</a>
     <span class="switches" hidden>
-      <button type="button" id="lang-switch"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></button>
-      <button type="button" id="theme-switch"><svg class="ico moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ico sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg></button>
+      <button type="button" id="theme-switch" aria-label="Switch theme"><svg class="ico moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ico sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg></button>
     </span>
   </div>
 </header>
@@ -30,33 +29,26 @@
 <script>
 (function () {
   var d = document.documentElement;
-  var langBtn = document.getElementById('lang-switch');
   var themeBtn = document.getElementById('theme-switch');
   var metaTheme = document.getElementById('meta-theme');
   function theme() {
     return d.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   }
-  function label() {
-    var zh = d.getAttribute('data-ui') === 'zh';
+  function sync() {
     var dark = theme() === 'dark';
     d.setAttribute('data-shown-theme', dark ? 'dark' : 'light');
     if (metaTheme) metaTheme.setAttribute('content', dark ? '#0E1833' : '#FAF8F4');
-    var l = zh ? 'Switch to English' : '切换到中文';
-    var t = dark ? (zh ? '切换到浅色' : 'Switch to light') : (zh ? '切换到深色' : 'Switch to dark');
-    langBtn.title = l; langBtn.setAttribute('aria-label', l);
+    var t = dark ? 'Switch to light' : 'Switch to dark';
     themeBtn.title = t; themeBtn.setAttribute('aria-label', t);
   }
-  function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  langBtn.onclick = function () {
-    var next = d.getAttribute('data-ui') === 'zh' ? 'en' : 'zh';
-    d.setAttribute('data-ui', next); d.lang = next === 'zh' ? 'zh' : 'en'; save('ui-lang', next); label();
-  };
   themeBtn.onclick = function () {
     var next = theme() === 'dark' ? 'light' : 'dark';
-    d.setAttribute('data-theme', next); save('theme', next); label();
+    d.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    sync();
   };
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
-  label();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+  sync();
   document.querySelector('.switches').hidden = false;
 })();
 </script>
