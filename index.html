@@ -2,14 +2,37 @@
 layout: default
 excerpt: "Jin Shang (尚晋) builds Offloop and writes about AI products and agents."
 ---
-<p data-l="en">I am building Offloop, a workspace where agent employees and people work together. Before this I worked on recommender systems at WeChat, studied computer science at Carnegie Mellon, and did math research at NYU Abu Dhabi.</p>
-<p data-l="zh" lang="zh">我在做 Offloop，一个让 agent 员工和人一起工作的工作空间。之前在微信做推荐系统，在卡内基梅隆大学读计算机硕士，在纽约大学阿布扎比分校做过数学研究。</p>
+<section class="intro-hero">
+  <h1>{% include t.html en="Jin Shang" zh="尚晋" %}</h1>
+  <p class="intro-bio" data-l="en">I am building Offloop, a workspace where agent employees and people work together. Before this I worked on recommender systems at WeChat, studied computer science at Carnegie Mellon, and did math research at NYU Abu Dhabi.</p>
+  <p class="intro-bio" data-l="zh" lang="zh">我在做 Offloop，一个让 agent 员工和人一起工作的工作空间。之前在微信做推荐系统，在卡内基梅隆大学读计算机硕士，在纽约大学阿布扎比分校做过数学研究。</p>
+  <div class="intro-actions">
+    <a class="btn-spark" href="https://miulab.ai/">Miu Lab &nearr;</a>
+    <div class="intro-links">
+      <a href="mailto:{{ site.owner.email }}">{% include t.html en="Email" zh="邮箱" %}</a>
+      <a href="https://github.com/{{ site.owner.github }}">GitHub</a>
+      <a href="https://linkedin.com/in/{{ site.owner.linkedin }}">LinkedIn</a>
+    </div>
+  </div>
+</section>
 
-<p class="m"><a href="mailto:{{ site.owner.email }}">{% include t.html en="Email" zh="邮箱" %}</a> &nbsp; <a href="https://github.com/{{ site.owner.github }}">GitHub</a> &nbsp; <a href="https://linkedin.com/in/{{ site.owner.linkedin }}">LinkedIn</a></p>
+<section class="home-section">
+  <div class="section-head">
+    <h2>{% include t.html en="Writing" zh="文章" %}</h2>
+  </div>
+  <ul class="post-list">
+    {% for post in site.categories.blog %}{% unless post.hidden %}
+    <li class="post-row">
+      <a class="post-title" href="{{ post.url }}">{% include post-title.html post=post %}</a>
+      <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+    </li>
+    {% endunless %}{% endfor %}
+  </ul>
+</section>
 
-<p class="m label">{% include t.html en="Writing" zh="文章" %}</p>
-{% for post in site.categories.blog %}{% unless post.hidden %}
-<p class="e"><a href="{{ post.url }}">{% include post-title.html post=post %}</a><br><span class="m"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time></span></p>
-{% endunless %}{% endfor %}
-
-<p class="m label"><a href="/publications/">{% include t.html en="Publications" zh="论文" %}</a></p>
+<section class="home-section home-section-compact">
+  <a class="section-more" href="/publications/">
+    <span>{% include t.html en="Publications" zh="论文" %}</span>
+    <span class="arrow" aria-hidden="true">&rarr;</span>
+  </a>
+</section>

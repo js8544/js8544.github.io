@@ -1,3 +1,10 @@
 <footer>
-<p>{% unless page.url == '/' %}<a href="mailto:{{ site.owner.email }}">{% include t.html en="Email" zh="邮箱" %}</a> &nbsp; <a href="https://github.com/{{ site.owner.github }}">GitHub</a> &nbsp; <a href="https://linkedin.com/in/{{ site.owner.linkedin }}">LinkedIn</a> &nbsp; {% endunless %}<a href="/feed.xml">RSS</a></p>
+  <div class="foot-links">
+    <a href="https://miulab.ai/">Miu Lab</a>
+    <a href="mailto:{{ site.owner.email }}">{% include t.html en="Email" zh="邮箱" %}</a>
+    <a href="https://github.com/{{ site.owner.github }}">GitHub</a>
+    <a href="https://linkedin.com/in/{{ site.owner.linkedin }}">LinkedIn</a>
+    <a href="/feed.xml">RSS</a>
+  </div>
+  <span class="foot-domain">jinshang.ai</span>
 </footer>
