@@ -12,7 +12,7 @@ date: 2026-12-03
 <style>
 .ml-talk { --pbg: #fff; --pink: #111; --pline: #e8e8e8; --font: "Outfit", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ml-talk { --pbg: #111; --pink: #eee; --pline: #262626; color-scheme: dark; } }
-:root[data-theme="dark"] .ml-talk, :root[data-shown-theme="dark"] .ml-talk { --pbg: #111; --pink: #eee; --pline: #262626; }
+:root[data-theme="dark"] .ml-talk, :root[data-shown-theme="dark"] .ml-talk { --pbg: #142247; --pink: #FFFFFF; --pline: rgba(232, 220, 200, 0.16); }
 .ml-talk a { color: inherit; text-decoration: none; }
 .ml-talk .deck { --bg: #ffffff; --ink: #111111; --soft: #f6f6f6; font-family: var(--font); color: var(--ink); }
 .ml-talk .deck, .ml-talk .deck * { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; max-height: 1000000px; }
@@ -216,8 +216,8 @@ date: 2026-12-03
 .ml-talk #miubridge .shots-side .k { font-size: 26px; }
 
 .post-article:has(.ml-talk) { max-width: 100%; }
-.ml-talk { --pbg: #fff; --pink: #111; --pline: #e8e8e8; }
-:root[data-shown-theme="dark"] .ml-talk { --pbg: #111; --pink: #eee; --pline: #262626; }
+.ml-talk { --pbg: #FAF8F4; --pink: #142247; --pline: rgba(20, 34, 71, 0.12); }
+:root[data-shown-theme="dark"] .ml-talk { --pbg: #142247; --pink: #FFFFFF; --pline: rgba(232, 220, 200, 0.16); }
 .ml-talk .ml-origin { font-size: 13.5px; color: var(--mute); margin: 0 0 18px; }
 .ml-talk .deck { display: flex; flex-direction: column; gap: 18px; }
 .ml-talk .frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: #fff; }

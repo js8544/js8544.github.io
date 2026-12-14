@@ -10,21 +10,57 @@ date: 2026-12-14
 {% raw %}
 {::nomarkdown}
 <style>
-.ml-bash { --bg: #FAF8F4; --ink: #142247; --ink-2: #354263; --mute: #55607D; --faint: #7E879E; --line: rgba(20, 34, 71, 0.12); --line-2: rgba(20, 34, 71, 0.24); --soft: #F1ECE2; --bar-a: #142247; --bar-b: #D5CCB9; --ok: #1f8a4c; --no: #c2412d; --font: "Outfit", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif; --num: "SF Mono", ui-monospace, Menlo, Consolas, monospace; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ml-bash { --bg: #0E1833;
+.ml-bash {
+  --bg: #FAF8F4;
+  --ink: #142247;
+  --ink-2: #55607D;
+  --mute: #55607D;
+  --faint: #8A92A3;
+  --line: rgba(20, 34, 71, 0.12);
+  --line-2: rgba(20, 34, 71, 0.24);
+  --soft: rgba(232, 220, 200, 0.38);
+  --card: #FFFFFF;
+  --bar-a: #142247;
+  --bar-b: #E8DCC8;
+  --spark: #EAFE67;
+  --spark-ink: #142247;
+  --font: "Outfit", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --num: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ml-bash {
+    --bg: #142247;
     --ink: #FFFFFF;
-    --ink-2: #D8DFEE;
-    --mute: #A7B2CC;
-    --faint: #7683A3;
-    --line: rgba(232, 220, 200, 0.14);
-    --line-2: rgba(232, 220, 200, 0.28);
-    --soft: #17254C;
-    --bar-a: #EAFE67;
-    --bar-b: rgba(232, 220, 200, 0.22);
-    --ok: #5cc48a;
-    --no: #ec7a66;
-    color-scheme: dark; } }
-:root[data-theme="dark"] .ml-bash, :root[data-shown-theme="dark"] .ml-bash { --bg: #0E1833; --ink: #FFFFFF; --ink-2: #D8DFEE; --mute: #A7B2CC; --faint: #7683A3; --line: rgba(232, 220, 200, 0.14); --line-2: rgba(232, 220, 200, 0.28); --soft: #17254C; --bar-a: #EAFE67; --bar-b: rgba(232, 220, 200, 0.22); --ok: #5cc48a; --no: #ec7a66; }
+    --ink-2: #E8DCC8;
+    --mute: rgba(232, 220, 200, 0.78);
+    --faint: rgba(232, 220, 200, 0.54);
+    --line: rgba(232, 220, 200, 0.16);
+    --line-2: rgba(232, 220, 200, 0.32);
+    --soft: rgba(232, 220, 200, 0.12);
+    --card: rgba(255, 255, 255, 0.06);
+    --bar-a: #E8DCC8;
+    --bar-b: rgba(232, 220, 200, 0.18);
+    --spark: #EAFE67;
+    --spark-ink: #142247;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] .ml-bash,
+:root[data-shown-theme="dark"] .ml-bash {
+  --bg: #142247;
+  --ink: #FFFFFF;
+  --ink-2: #E8DCC8;
+  --mute: rgba(232, 220, 200, 0.78);
+  --faint: rgba(232, 220, 200, 0.54);
+  --line: rgba(232, 220, 200, 0.16);
+  --line-2: rgba(232, 220, 200, 0.32);
+  --soft: rgba(232, 220, 200, 0.12);
+  --card: rgba(255, 255, 255, 0.06);
+  --bar-a: #E8DCC8;
+  --bar-b: rgba(232, 220, 200, 0.18);
+  --spark: #EAFE67;
+  --spark-ink: #142247;
+}
 .ml-bash a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--mute); overflow-wrap: anywhere; }
 .ml-bash a:hover { border-color: var(--ink); }
 .ml-bash { flex-direction: column; gap: 20px; }
@@ -184,23 +220,24 @@ date: 2026-12-14
     <svg class="flow-svg" viewBox="0 0 680 164" role="img" aria-label="Comparison between 1-turn batched bash and 2-turn split edit_file">
       <!-- Row 1: Bash -->
       <text x="0" y="18" fill="var(--ink)" font-size="13" font-weight="600">Bash only (1 model turn)</text>
-      <rect x="0" y="28" width="560" height="36" rx="3" fill="var(--soft)" stroke="var(--ink)" stroke-width="1.2"/>
+      <rect x="0" y="28" width="552" height="36" rx="4" fill="var(--card)" stroke="var(--ink)" stroke-width="1.2"/>
       <text x="14" y="50" fill="var(--ink)" font-size="11.5" font-family="var(--num)">patch index.html &amp;&amp; node --check &amp;&amp; render shot.png  +  view:["shot.png"]</text>
-      <text x="576" y="50" fill="var(--ok)" font-size="12.5" font-weight="600">1 round-trip</text>
+      <rect x="566" y="32" width="108" height="28" rx="14" fill="var(--spark)"/>
+      <text x="620" y="50" text-anchor="middle" fill="var(--spark-ink)" font-size="12" font-weight="600">1 round-trip</text>
 
       <!-- Divider -->
       <line x1="0" y1="84" x2="680" y2="84" stroke="var(--line)" stroke-dasharray="3 4"/>
 
       <!-- Row 2: Split edit_file -->
       <text x="0" y="106" fill="var(--mute)" font-size="13" font-weight="600">With separate edit_file (forces 2 sequential turns)</text>
-      <rect x="0" y="116" width="196" height="36" rx="3" fill="none" stroke="var(--line-2)" stroke-width="1.2"/>
+      <rect x="0" y="116" width="194" height="36" rx="4" fill="none" stroke="var(--line-2)" stroke-width="1.2"/>
       <text x="14" y="138" fill="var(--ink-2)" font-size="11.5" font-family="var(--num)">1. edit_file(index.html)</text>
-      <path d="M 204 134 L 266 134" stroke="var(--mute)" stroke-width="1.3" fill="none"/>
-      <polygon points="266,130 274,134 266,138" fill="var(--mute)"/>
-      <text x="206" y="126" fill="var(--no)" font-size="11">+1 LLM turn</text>
-      <rect x="280" y="116" width="280" height="36" rx="3" fill="none" stroke="var(--line-2)" stroke-width="1.2"/>
-      <text x="294" y="138" fill="var(--ink-2)" font-size="11.5" font-family="var(--num)">2. bash(check &amp;&amp; render) + view</text>
-      <text x="576" y="138" fill="var(--no)" font-size="12.5" font-weight="600">2 round-trips</text>
+      <path d="M 202 134 L 262 134" stroke="var(--mute)" stroke-width="1.3" fill="none"/>
+      <polygon points="262,130 270,134 262,138" fill="var(--mute)"/>
+      <text x="204" y="126" fill="var(--mute)" font-size="11" font-weight="600">+1 LLM turn</text>
+      <rect x="276" y="116" width="276" height="36" rx="4" fill="none" stroke="var(--line-2)" stroke-width="1.2"/>
+      <text x="290" y="138" fill="var(--ink-2)" font-size="11.5" font-family="var(--num)">2. bash(check &amp;&amp; render) + view</text>
+      <text x="620" y="138" text-anchor="middle" fill="var(--mute)" font-size="12" font-weight="600">2 round-trips</text>
     </svg>
     <figcaption class="fig-cap">In iterative visual tasks, avoiding an extra reasoning turn dwarfs any micro-optimization in how the edit itself is formatted.</figcaption>
   </figure>

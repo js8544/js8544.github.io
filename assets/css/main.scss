@@ -6,47 +6,50 @@ html, body { margin: 0; padding: 0; overflow-x: clip; -webkit-text-size-adjust: 
 
 :root {
   color-scheme: light;
+  /* Official Miu 5-Color Masterbrand Palette (Single Brand Blue) */
   --miu-midnight: #142247;
   --miu-oat: #E8DCC8;
   --miu-signal: #EAFE67;
-  --bg: #FAF8F4;
-  --surface: #FFFFFF;
-  --soft: #F3EDE2;
-  --ink: #142247;
-  --ink-2: #2D3A5C;
+  --miu-paper: #FAF8F4;
+  --miu-glint: #FFFFFF;
+  --bg: var(--miu-paper);
+  --surface: var(--miu-glint);
+  --soft: rgba(232, 220, 200, 0.38);
+  --ink: var(--miu-midnight);
+  --ink-2: #55607D;
   --mute: #55607D;
-  --faint: #7E879E;
-  --line: rgba(20, 34, 71, 0.11);
+  --faint: #8A92A3;
+  --line: rgba(20, 34, 71, 0.12);
   --line-strong: rgba(20, 34, 71, 0.28);
-  --font: "Outfit", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font: "Outfit", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #0E1833;
-    --surface: #142247;
-    --soft: #142247;
-    --ink: #FFFFFF;
-    --ink-2: #D8DFEE;
-    --mute: #A7B2CC;
-    --faint: #7683A3;
-    --line: rgba(232, 220, 200, 0.14);
+    --bg: var(--miu-midnight);
+    --surface: rgba(255, 255, 255, 0.05);
+    --soft: rgba(232, 220, 200, 0.12);
+    --ink: var(--miu-glint);
+    --ink-2: var(--miu-oat);
+    --mute: rgba(232, 220, 200, 0.78);
+    --faint: rgba(232, 220, 200, 0.54);
+    --line: rgba(232, 220, 200, 0.16);
     --line-strong: rgba(232, 220, 200, 0.36);
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0E1833;
-  --surface: #142247;
-  --soft: #142247;
-  --ink: #FFFFFF;
-  --ink-2: #D8DFEE;
-  --mute: #A7B2CC;
-  --faint: #7683A3;
-  --line: rgba(232, 220, 200, 0.14);
+  --bg: var(--miu-midnight);
+  --surface: rgba(255, 255, 255, 0.05);
+  --soft: rgba(232, 220, 200, 0.12);
+  --ink: var(--miu-glint);
+  --ink-2: var(--miu-oat);
+  --mute: rgba(232, 220, 200, 0.78);
+  --faint: rgba(232, 220, 200, 0.54);
+  --line: rgba(232, 220, 200, 0.16);
   --line-strong: rgba(232, 220, 200, 0.36);
 }
 
@@ -175,7 +178,8 @@ b, strong { font-weight: 600; }
   align-items: center;
 }
 :root[data-shown-theme="dark"] .intro-hero {
-  border: 1px solid rgba(232, 220, 200, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(232, 220, 200, 0.22);
 }
 .intro-photo {
   grid-area: photo;

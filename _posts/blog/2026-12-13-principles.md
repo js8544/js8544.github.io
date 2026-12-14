@@ -10,9 +10,45 @@ date: 2026-12-13
 {% raw %}
 {::nomarkdown}
 <style>
-.ml-prin { --bg: #FAF8F4; --ink: #142247; --ink-2: #354263; --mute: #55607D; --line: rgba(20, 34, 71, 0.12); --line-2: rgba(20, 34, 71, 0.24); --soft: #FFFFFF; --ok: #1f8a4c; --no: #c2412d; --font: "Outfit", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif; --num: "SF Mono", ui-monospace, Menlo, Consolas, monospace; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ml-prin { --bg: #0E1833; --ink: #FFFFFF; --ink-2: #D8DFEE; --mute: #A7B2CC; --line: rgba(232, 220, 200, 0.14); --line-2: rgba(232, 220, 200, 0.28); --soft: #142247; --ok: #5cc48a; --no: #ec7a66; color-scheme: dark; } }
-:root[data-theme="dark"] .ml-prin, :root[data-shown-theme="dark"] .ml-prin { --bg: #0E1833; --ink: #FFFFFF; --ink-2: #D8DFEE; --mute: #A7B2CC; --line: rgba(232, 220, 200, 0.14); --line-2: rgba(232, 220, 200, 0.28); --soft: #142247; --ok: #5cc48a; --no: #ec7a66; }
+.ml-prin {
+  --bg: #FAF8F4;
+  --ink: #142247;
+  --ink-2: #55607D;
+  --mute: #55607D;
+  --line: rgba(20, 34, 71, 0.12);
+  --line-2: rgba(20, 34, 71, 0.24);
+  --soft: rgba(232, 220, 200, 0.38);
+  --ok: #142247;
+  --no: #8A92A3;
+  --font: "Outfit", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --num: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ml-prin {
+    --bg: #142247;
+    --ink: #FFFFFF;
+    --ink-2: #E8DCC8;
+    --mute: rgba(232, 220, 200, 0.78);
+    --line: rgba(232, 220, 200, 0.16);
+    --line-2: rgba(232, 220, 200, 0.32);
+    --soft: rgba(232, 220, 200, 0.12);
+    --ok: #EAFE67;
+    --no: rgba(232, 220, 200, 0.54);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] .ml-prin,
+:root[data-shown-theme="dark"] .ml-prin {
+  --bg: #142247;
+  --ink: #FFFFFF;
+  --ink-2: #E8DCC8;
+  --mute: rgba(232, 220, 200, 0.78);
+  --line: rgba(232, 220, 200, 0.16);
+  --line-2: rgba(232, 220, 200, 0.32);
+  --soft: rgba(232, 220, 200, 0.12);
+  --ok: #EAFE67;
+  --no: rgba(232, 220, 200, 0.54);
+}
 .ml-prin a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--mute); overflow-wrap: anywhere; }
 .ml-prin a:hover { border-color: var(--ink); }
 .ml-prin { flex-direction: column; gap: 22px; }

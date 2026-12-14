@@ -10,22 +10,59 @@ date: 2026-12-13
 {% raw %}
 {::nomarkdown}
 <style>
-.ml-art { --bg: #FAF8F4; --surface: #FFFFFF; --surface-2: #F3EFE7; --ink: #142247; --ink-2: #354263; --mute: #5B6680; --line: rgba(20, 34, 71, 0.12); --line-2: rgba(20, 34, 71, 0.24); --brand: #142247; --oat: #E8DCC8; --signal: #EAFE67; --good: #116B52; --good-bg: rgba(17, 107, 82, 0.10); --bad: #B8422B; --bad-bg: rgba(184, 66, 43, 0.10); --font: "Outfit", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif; --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ml-art { --bg: #0B1226;
-    --surface: #121B35;
-    --surface-2: #182344;
-    --ink: #F5F7FC;
-    --ink-2: #CFD7EA;
-    --mute: #95A2C2;
-    --line: rgba(232, 220, 200, 0.14);
-    --line-2: rgba(232, 220, 200, 0.28);
+.ml-art {
+  --bg: #FAF8F4;
+  --surface: #FFFFFF;
+  --surface-2: rgba(232, 220, 200, 0.35);
+  --ink: #142247;
+  --ink-2: #55607D;
+  --mute: #55607D;
+  --line: rgba(20, 34, 71, 0.12);
+  --line-2: rgba(20, 34, 71, 0.24);
+  --brand: #142247;
+  --oat: #E8DCC8;
+  --signal: #EAFE67;
+  --good: #142247;
+  --good-bg: #EAFE67;
+  --bad: #55607D;
+  --bad-bg: #E8DCC8;
+  --font: "Outfit", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ml-art {
+    --bg: #142247;
+    --surface: rgba(255, 255, 255, 0.05);
+    --surface-2: rgba(232, 220, 200, 0.12);
+    --ink: #FFFFFF;
+    --ink-2: #E8DCC8;
+    --mute: rgba(232, 220, 200, 0.78);
+    --line: rgba(232, 220, 200, 0.16);
+    --line-2: rgba(232, 220, 200, 0.32);
     --brand: #EAFE67;
-    --good: #4CE0B3;
-    --good-bg: rgba(76, 224, 179, 0.12);
-    --bad: #F27D65;
-    --bad-bg: rgba(242, 125, 101, 0.14);
-    color-scheme: dark; } }
-:root[data-theme="dark"] .ml-art, :root[data-shown-theme="dark"] .ml-art { --bg: #0B1226; --surface: #121B35; --surface-2: #182344; --ink: #F5F7FC; --ink-2: #CFD7EA; --mute: #95A2C2; --line: rgba(232, 220, 200, 0.14); --line-2: rgba(232, 220, 200, 0.28); --brand: #EAFE67; --good: #4CE0B3; --good-bg: rgba(76, 224, 179, 0.12); --bad: #F27D65; --bad-bg: rgba(242, 125, 101, 0.14); }
+    --good: #142247;
+    --good-bg: #EAFE67;
+    --bad: #E8DCC8;
+    --bad-bg: rgba(232, 220, 200, 0.18);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] .ml-art,
+:root[data-shown-theme="dark"] .ml-art {
+  --bg: #142247;
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-2: rgba(232, 220, 200, 0.12);
+  --ink: #FFFFFF;
+  --ink-2: #E8DCC8;
+  --mute: rgba(232, 220, 200, 0.78);
+  --line: rgba(232, 220, 200, 0.16);
+  --line-2: rgba(232, 220, 200, 0.32);
+  --brand: #EAFE67;
+  --good: #142247;
+  --good-bg: #EAFE67;
+  --bad: #E8DCC8;
+  --bad-bg: rgba(232, 220, 200, 0.18);
+}
 .ml-art a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line-2); overflow-wrap: anywhere; }
 .ml-art a:hover { border-color: var(--ink); }
 .ml-art { flex-direction: column; gap: 22px; min-width: 0; }
@@ -55,7 +92,7 @@ date: 2026-12-13
 .ml-art .kpi:last-child { border-right: 0; padding-right: 0; }
 .ml-art .kpi-num { font: 700 24px/1.15 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .ml-art .kpi-lbl { font-size: 13px; line-height: 1.45; color: var(--mute); }
-.ml-art .kpi-delta { font: 600 12px/1.3 var(--mono); color: var(--good); }
+.ml-art .kpi-delta { font: 600 12px/1.3 var(--mono); color: var(--brand); }
 @media (max-width: 720px) {
 .ml-art .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ml-art .kpi { padding: 14px 10px 14px 0; border-bottom: 1px solid var(--line); }
@@ -172,7 +209,7 @@ date: 2026-12-13
   display: flex;
   flex-direction: column;
   gap: 6px; }
-.ml-art .m-num { font: 700 12px/1.2 var(--mono); color: var(--good); letter-spacing: 0.04em; }
+.ml-art .m-num { font: 700 12px/1.2 var(--mono); color: var(--brand); letter-spacing: 0.04em; }
 .ml-art .m-title { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.35; }
 .ml-art .m-copy { font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
 .ml-art .m-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -303,8 +340,8 @@ date: 2026-12-13
       <div class="viz-grid-2">
         <svg class="viz-svg" viewBox="0 0 460 235" role="img" aria-label="Distance in pixels to first core photo or interactive diagram">
           <text x="0" y="16" font-size="12.5" font-weight="700" fill="var(--ink)">Distance to first core photo / diagram (px, lower is better)</text>
-          <line x1="274" y1="32" x2="274" y2="198" stroke="var(--bad)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.75"/>
-          <text x="278" y="42" font-size="10.5" font-weight="600" fill="var(--bad)">700px fold (pushed off-screen →)</text>
+          <line x1="274" y1="32" x2="274" y2="198" stroke="var(--mute)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.75"/>
+          <text x="278" y="42" font-size="10.5" font-weight="600" fill="var(--oat)">700px fold (pushed off-screen →)</text>
           <g stroke="var(--line)" stroke-width="1">
             <line x1="96" y1="48" x2="96" y2="198"/>
             <line x1="198" y1="48" x2="198" y2="198" stroke-dasharray="2 3"/>
@@ -318,28 +355,28 @@ date: 2026-12-13
             <text x="401" y="213" text-anchor="middle">1200px</text>
           </g>
           <text x="88" y="76" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">Espresso</text>
-          <line x1="145" y1="72" x2="398" y2="72" stroke="var(--good)" stroke-width="3" opacity="0.45"/>
-          <circle cx="398" cy="72" r="5.5" fill="var(--bad)"/>
-          <circle cx="145" cy="72" r="6" fill="var(--good)"/>
-          <text x="408" y="76" font-size="11" font-family="var(--mono)" fill="var(--bad)">1191</text>
-          <text x="145" y="60" text-anchor="middle" font-size="11" font-weight="700" font-family="var(--mono)" fill="var(--good)">192 (-84%)</text>
+          <line x1="145" y1="72" x2="398" y2="72" stroke="var(--ink)" stroke-width="3" opacity="0.45"/>
+          <circle cx="398" cy="72" r="5.5" fill="var(--oat)"/>
+          <circle cx="145" cy="72" r="6" fill="var(--ink)"/>
+          <text x="408" y="76" font-size="11" font-family="var(--mono)" fill="var(--oat)">1191</text>
+          <text x="145" y="60" text-anchor="middle" font-size="11" font-weight="700" font-family="var(--mono)" fill="var(--ink)">192 (-84%)</text>
 
           <text x="88" y="122" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">Attention</text>
-          <line x1="179" y1="118" x2="334" y2="118" stroke="var(--good)" stroke-width="3" opacity="0.45"/>
-          <circle cx="334" cy="118" r="5.5" fill="var(--bad)"/>
-          <circle cx="179" cy="118" r="6" fill="var(--good)"/>
-          <text x="344" y="122" font-size="11" font-family="var(--mono)" fill="var(--bad)">937</text>
-          <text x="179" y="106" text-anchor="middle" font-size="11" font-weight="700" font-family="var(--mono)" fill="var(--good)">328 (-65%)</text>
+          <line x1="179" y1="118" x2="334" y2="118" stroke="var(--ink)" stroke-width="3" opacity="0.45"/>
+          <circle cx="334" cy="118" r="5.5" fill="var(--oat)"/>
+          <circle cx="179" cy="118" r="6" fill="var(--ink)"/>
+          <text x="344" y="122" font-size="11" font-family="var(--mono)" fill="var(--oat)">937</text>
+          <text x="179" y="106" text-anchor="middle" font-size="11" font-weight="700" font-family="var(--mono)" fill="var(--ink)">328 (-65%)</text>
 
           <text x="88" y="168" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">P&amp;L Model</text>
-          <line x1="167" y1="164" x2="232" y2="164" stroke="var(--good)" stroke-width="3" opacity="0.45"/>
-          <circle cx="232" cy="164" r="5.5" fill="var(--bad)"/>
-          <circle cx="167" cy="164" r="6" fill="var(--good)"/>
-          <text x="242" y="168" font-size="11" font-family="var(--mono)" fill="var(--bad)">535</text>
-          <text x="167" y="152" text-anchor="middle" font-size="11" font-weight="700" font-family="var(--mono)" fill="var(--good)">278 (-48%)</text>
+          <line x1="167" y1="164" x2="232" y2="164" stroke="var(--ink)" stroke-width="3" opacity="0.45"/>
+          <circle cx="232" cy="164" r="5.5" fill="var(--oat)"/>
+          <circle cx="167" cy="164" r="6" fill="var(--ink)"/>
+          <text x="242" y="168" font-size="11" font-family="var(--mono)" fill="var(--oat)">535</text>
+          <text x="167" y="152" text-anchor="middle" font-size="11" font-weight="700" font-family="var(--mono)" fill="var(--ink)">278 (-48%)</text>
 
-          <circle cx="102" cy="228" r="4.5" fill="var(--bad)"/><text x="112" y="232" font-size="11.5" fill="var(--mute)">Before</text>
-          <circle cx="185" cy="228" r="4.5" fill="var(--good)"/><text x="195" y="232" font-size="11.5" fill="var(--mute)">After (latest)</text>
+          <circle cx="102" cy="228" r="4.5" fill="var(--oat)"/><text x="112" y="232" font-size="11.5" fill="var(--mute)">Before</text>
+          <circle cx="185" cy="228" r="4.5" fill="var(--ink)"/><text x="195" y="232" font-size="11.5" fill="var(--mute)">After (latest)</text>
         </svg>
 
         <svg class="viz-svg" viewBox="0 0 460 235" role="img" aria-label="Visible text volume Before vs After">
@@ -355,31 +392,31 @@ date: 2026-12-13
             <text x="332" y="213" text-anchor="middle">4,000</text>
           </g>
           <text x="80" y="59" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">Espresso</text>
-          <rect x="88" y="42" width="310" height="12" rx="2" fill="var(--bad)" opacity="0.38"/>
-          <rect x="88" y="56" width="111" height="12" rx="2" fill="var(--good)"/>
+          <rect x="88" y="42" width="310" height="12" rx="2" fill="var(--oat)" opacity="0.38"/>
+          <rect x="88" y="56" width="111" height="12" rx="2" fill="var(--ink)"/>
           <text x="403" y="52" font-size="11" font-family="var(--mono)" fill="var(--mute)">5,096</text>
-          <text x="205" y="66" font-size="11" font-weight="700" font-family="var(--mono)" fill="var(--good)">1,822 (-64%)</text>
+          <text x="205" y="66" font-size="11" font-weight="700" font-family="var(--mono)" fill="var(--ink)">1,822 (-64%)</text>
 
           <text x="80" y="99" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">Attention</text>
-          <rect x="88" y="82" width="197" height="12" rx="2" fill="var(--bad)" opacity="0.38"/>
-          <rect x="88" y="96" width="53" height="12" rx="2" fill="var(--good)"/>
+          <rect x="88" y="82" width="197" height="12" rx="2" fill="var(--oat)" opacity="0.38"/>
+          <rect x="88" y="96" width="53" height="12" rx="2" fill="var(--ink)"/>
           <text x="291" y="92" font-size="11" font-family="var(--mono)" fill="var(--mute)">3,242</text>
-          <text x="147" y="106" font-size="11" font-weight="700" font-family="var(--mono)" fill="var(--good)">868 (-73%)</text>
+          <text x="147" y="106" font-size="11" font-weight="700" font-family="var(--mono)" fill="var(--ink)">868 (-73%)</text>
 
           <text x="80" y="139" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">P&amp;L Model</text>
-          <rect x="88" y="122" width="177" height="12" rx="2" fill="var(--bad)" opacity="0.38"/>
-          <rect x="88" y="136" width="106" height="12" rx="2" fill="var(--good)"/>
+          <rect x="88" y="122" width="177" height="12" rx="2" fill="var(--oat)" opacity="0.38"/>
+          <rect x="88" y="136" width="106" height="12" rx="2" fill="var(--ink)"/>
           <text x="271" y="132" font-size="11" font-family="var(--mono)" fill="var(--mute)">2,917</text>
-          <text x="200" y="146" font-size="11" font-weight="700" font-family="var(--mono)" fill="var(--good)">1,737 (-40%)</text>
+          <text x="200" y="146" font-size="11" font-weight="700" font-family="var(--mono)" fill="var(--ink)">1,737 (-40%)</text>
 
           <text x="80" y="179" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">Invitation</text>
-          <rect x="88" y="162" width="70" height="12" rx="2" fill="var(--bad)" opacity="0.38"/>
-          <rect x="88" y="176" width="43" height="12" rx="2" fill="var(--good)"/>
+          <rect x="88" y="162" width="70" height="12" rx="2" fill="var(--oat)" opacity="0.38"/>
+          <rect x="88" y="176" width="43" height="12" rx="2" fill="var(--ink)"/>
           <text x="164" y="172" font-size="11" font-family="var(--mono)" fill="var(--mute)">1,145</text>
-          <text x="137" y="186" font-size="11" font-weight="700" font-family="var(--mono)" fill="var(--good)">701 (-39%)</text>
+          <text x="137" y="186" font-size="11" font-weight="700" font-family="var(--mono)" fill="var(--ink)">701 (-39%)</text>
 
-          <rect x="88" y="222" width="12" height="8" rx="1.5" fill="var(--bad)" opacity="0.45"/><text x="105" y="230" font-size="11.5" fill="var(--mute)">Before</text>
-          <rect x="165" y="222" width="12" height="8" rx="1.5" fill="var(--good)"/><text x="182" y="230" font-size="11.5" fill="var(--mute)">After</text>
+          <rect x="88" y="222" width="12" height="8" rx="1.5" fill="var(--oat)" opacity="0.45"/><text x="105" y="230" font-size="11.5" fill="var(--mute)">Before</text>
+          <rect x="165" y="222" width="12" height="8" rx="1.5" fill="var(--ink)"/><text x="182" y="230" font-size="11.5" fill="var(--mute)">After</text>
         </svg>
       </div>
       <div class="viz-note">The invitation already showed a photo above the fold; its win was de-shelling (nested shadow cards 6→0, pill chips 20→1). Across the other three cases, total scroll height shrank by an average of 44% (Espresso 4,663→2,762px, Attention 4,706→2,000px, P&amp;L 3,062→1,834px).</div>
@@ -498,12 +535,12 @@ date: 2026-12-13
             <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
           </marker>
           <marker id="arr-mg-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--good)"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
           </marker>
         </defs>
 
         <rect x="14" y="52" width="186" height="92" rx="8" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.4"/>
-        <text x="28" y="76" font-size="11" font-weight="700" font-family="var(--mono)" fill="var(--good)">STEP 1 · REAL SUITE</text>
+        <text x="28" y="76" font-size="11" font-weight="700" font-family="var(--mono)" fill="var(--ink)">STEP 1 · REAL SUITE</text>
         <text x="28" y="99" font-size="13" font-weight="700" fill="var(--ink)">Run diverse real tasks</text>
         <text x="28" y="120" font-size="11.5" fill="var(--ink-2)">Travel · Buying · Briefs ·</text>
         <text x="28" y="135" font-size="11.5" fill="var(--ink-2)">P&amp;L · Invites · Games (12+)</text>
@@ -511,7 +548,7 @@ date: 2026-12-13
         <line x1="200" y1="98" x2="230" y2="98" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arr-m-en)"/>
 
         <rect x="238" y="52" width="188" height="92" rx="8" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.4"/>
-        <text x="252" y="76" font-size="11" font-weight="700" font-family="var(--mono)" fill="var(--bad)">STEP 2 · DIAGNOSE</text>
+        <text x="252" y="76" font-size="11" font-weight="700" font-family="var(--mono)" fill="var(--oat)">STEP 2 · DIAGNOSE</text>
         <text x="252" y="99" font-size="13" font-weight="700" fill="var(--ink)">Critique &amp; split cause</text>
         <text x="252" y="120" font-size="11.5" fill="var(--ink-2)">Separate bad priors from</text>
         <text x="252" y="135" font-size="11.5" fill="var(--ink-2)">missing tools / primitives</text>
@@ -524,16 +561,16 @@ date: 2026-12-13
         <text x="502" y="55" font-size="12.5" font-weight="700" fill="#FFFFFF">Compact into Visual Refs</text>
         <text x="502" y="74" font-size="11.5" fill="#E8DCC8">anti-ai-slop · 6 worlds · domain HTML</text>
 
-        <rect x="488" y="112" width="234" height="74" rx="8" fill="var(--good-bg)" stroke="var(--good)" stroke-width="1.4"/>
-        <text x="502" y="134" font-size="10.5" font-weight="700" font-family="var(--mono)" fill="var(--good)">PATH B · MISSING CAPABILITY</text>
+        <rect x="488" y="112" width="234" height="74" rx="8" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.4"/>
+        <text x="502" y="134" font-size="10.5" font-weight="700" font-family="var(--mono)" fill="var(--brand)">PATH B · MISSING CAPABILITY</text>
         <text x="502" y="155" font-size="12.5" font-weight="700" fill="var(--ink)">Extract Atomic Primitives</text>
         <text x="502" y="174" font-size="11.5" fill="var(--ink-2)">data-miu-* · miu.js · shrink · engines</text>
 
-        <path d="M 722 48 L 748 48 L 748 84 L 770 84" fill="none" stroke="var(--good)" stroke-width="1.5" marker-end="url(#arr-mg-en)"/>
-        <path d="M 722 150 L 748 150 L 748 112 L 770 112" fill="none" stroke="var(--good)" stroke-width="1.5" marker-end="url(#arr-mg-en)"/>
+        <path d="M 722 48 L 748 48 L 748 84 L 770 84" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#arr-mg-en)"/>
+        <path d="M 722 150 L 748 150 L 748 112 L 770 112" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#arr-mg-en)"/>
 
-        <rect x="778" y="52" width="168" height="92" rx="8" fill="var(--surface-2)" stroke="var(--good)" stroke-width="1.6"/>
-        <text x="792" y="76" font-size="11" font-weight="700" font-family="var(--mono)" fill="var(--good)">STEP 4 · REGRESS</text>
+        <rect x="778" y="52" width="168" height="92" rx="8" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.6"/>
+        <text x="792" y="76" font-size="11" font-weight="700" font-family="var(--mono)" fill="var(--ink)">STEP 4 · REGRESS</text>
         <text x="792" y="99" font-size="13" font-weight="700" fill="var(--ink)">Re-run &amp; inspect</text>
         <text x="792" y="120" font-size="11.5" fill="var(--ink-2)">Verify across all 12 tasks</text>
         <text x="792" y="135" font-size="11.5" fill="var(--ink-2)">at mobile &amp; desktop width</text>
@@ -618,36 +655,36 @@ date: 2026-12-13
             <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
           </marker>
           <marker id="arr-bad-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--bad)"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--oat)"/>
           </marker>
           <marker id="arr-good-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--good)"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
           </marker>
         </defs>
 
-        <text x="12" y="24" font-size="12" font-weight="700" font-family="var(--mono)" fill="var(--bad)">OLD · One-shot prompt + rigid host wrapper (defaults to SaaS slop)</text>
+        <text x="12" y="24" font-size="12" font-weight="700" font-family="var(--mono)" fill="var(--oat)">OLD · One-shot prompt + rigid host wrapper (defaults to SaaS slop)</text>
         <g font-size="12">
-          <rect x="12" y="36" width="165" height="46" rx="6" fill="var(--bad-bg)" stroke="var(--bad)" stroke-opacity="0.45"/>
+          <rect x="12" y="36" width="165" height="46" rx="6" fill="var(--bad-bg)" stroke="var(--mute)" stroke-opacity="0.45"/>
           <text x="94" y="64" text-anchor="middle" fill="var(--ink)">Prompt + "good taste"</text>
 
-          <line x1="177" y1="59" x2="225" y2="59" stroke="var(--bad)" stroke-width="1.5" marker-end="url(#arr-bad-en)"/>
-          <rect x="232" y="36" width="230" height="46" rx="6" fill="var(--bad-bg)" stroke="var(--bad)" stroke-opacity="0.45"/>
+          <line x1="177" y1="59" x2="225" y2="59" stroke="var(--mute)" stroke-width="1.5" marker-end="url(#arr-bad-en)"/>
+          <rect x="232" y="36" width="230" height="46" rx="6" fill="var(--bad-bg)" stroke="var(--mute)" stroke-opacity="0.45"/>
           <text x="347" y="56" text-anchor="middle" font-weight="600" fill="var(--ink)">Blind code-only generation</text>
           <text x="347" y="73" text-anchor="middle" font-size="11" fill="var(--mute)">Nested cards · pills · broken imgs</text>
 
-          <line x1="462" y1="59" x2="510" y2="59" stroke="var(--bad)" stroke-width="1.5" marker-end="url(#arr-bad-en)"/>
-          <rect x="517" y="36" width="190" height="46" rx="6" fill="var(--bad-bg)" stroke="var(--bad)" stroke-opacity="0.45"/>
+          <line x1="462" y1="59" x2="510" y2="59" stroke="var(--mute)" stroke-width="1.5" marker-end="url(#arr-bad-en)"/>
+          <rect x="517" y="36" width="190" height="46" rx="6" fill="var(--bad-bg)" stroke="var(--mute)" stroke-opacity="0.45"/>
           <text x="612" y="56" text-anchor="middle" font-weight="600" fill="var(--ink)">Forced host footer bar</text>
           <text x="612" y="73" text-anchor="middle" font-size="11" fill="var(--mute)">Clashes with invites &amp; games</text>
 
-          <line x1="707" y1="59" x2="755" y2="59" stroke="var(--bad)" stroke-width="1.5" marker-end="url(#arr-bad-en)"/>
-          <rect x="762" y="36" width="186" height="46" rx="6" fill="var(--bad-bg)" stroke="var(--bad)" stroke-opacity="0.45"/>
-          <text x="855" y="56" text-anchor="middle" font-weight="600" fill="var(--bad)">Ship without rendering</text>
+          <line x1="707" y1="59" x2="755" y2="59" stroke="var(--mute)" stroke-width="1.5" marker-end="url(#arr-bad-en)"/>
+          <rect x="762" y="36" width="186" height="46" rx="6" fill="var(--bad-bg)" stroke="var(--mute)" stroke-opacity="0.45"/>
+          <text x="855" y="56" text-anchor="middle" font-weight="600" fill="var(--oat)">Ship without rendering</text>
           <text x="855" y="73" text-anchor="middle" font-size="11" fill="var(--mute)">Human spots bugs manually</text>
         </g>
 
         <line x1="12" y1="106" x2="948" y2="106" stroke="var(--line)" stroke-dasharray="4 4"/>
-        <text x="12" y="132" font-size="12" font-weight="700" font-family="var(--mono)" fill="var(--good)">NEW · Atomic primitives + design principles + visual verification loop</text>
+        <text x="12" y="132" font-size="12" font-weight="700" font-family="var(--mono)" fill="var(--ink)">NEW · Atomic primitives + design principles + visual verification loop</text>
 
         <rect x="12" y="148" width="166" height="96" rx="8" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.4"/>
         <rect x="22" y="158" width="22" height="18" rx="4" fill="#142247"/>
@@ -687,21 +724,21 @@ date: 2026-12-13
         <text x="628" y="211" font-size="11.5" fill="#E8DCC8">2. Shoot 390px &amp; 1100px</text>
         <text x="628" y="228" font-size="11.5" fill="#EAFE67">3. Model inspects pixels</text>
 
-        <line x1="796" y1="196" x2="820" y2="196" stroke="var(--good)" stroke-width="1.8" marker-end="url(#arr-good-en)"/>
+        <line x1="796" y1="196" x2="820" y2="196" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arr-good-en)"/>
 
-        <rect x="828" y="148" width="120" height="96" rx="8" fill="var(--good-bg)" stroke="var(--good)" stroke-width="1.5"/>
-        <rect x="838" y="158" width="22" height="18" rx="4" fill="var(--good)"/>
-        <text x="849" y="171" text-anchor="middle" font-size="11" font-weight="700" font-family="var(--mono)" fill="#FFFFFF">05</text>
+        <rect x="828" y="148" width="120" height="96" rx="8" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.5"/>
+        <rect x="838" y="158" width="22" height="18" rx="4" fill="#EAFE67"/>
+        <text x="849" y="171" text-anchor="middle" font-size="11" font-weight="700" font-family="var(--mono)" fill="#142247">05</text>
         <text x="866" y="171" font-size="12.5" font-weight="700" fill="var(--ink)">Shrink &amp; Ship</text>
         <text x="838" y="195" font-size="11.5" fill="var(--ink-2)">WebP shrink</text>
         <text x="838" y="212" font-size="11.5" fill="var(--ink-2)">Hydrate slots</text>
-        <text x="838" y="229" font-size="11.5" fill="var(--good)" font-weight="600">Publish live URL</text>
+        <text x="838" y="229" font-size="11.5" fill="var(--ink)" font-weight="600">Publish live URL</text>
 
-        <path d="M 707 244 L 707 298 L 499 298 L 499 252" fill="none" stroke="var(--bad)" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-bad-en)"/>
-        <rect x="514" y="284" width="180" height="24" rx="12" fill="var(--surface)" stroke="var(--bad)" stroke-opacity="0.5"/>
-        <text x="604" y="300" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--bad)">Broken img / clip / wrap → fix</text>
+        <path d="M 707 244 L 707 298 L 499 298 L 499 252" fill="none" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-bad-en)"/>
+        <rect x="514" y="284" width="180" height="24" rx="12" fill="var(--surface)" stroke="var(--mute)" stroke-opacity="0.5"/>
+        <text x="604" y="300" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">Broken img / clip / wrap → fix</text>
 
-        <text x="808" y="186" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--good)">pass</text>
+        <text x="808" y="186" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">pass</text>
       </svg>
       <div class="viz-note">Step 04 catches the bugs reading HTML source never will: broken images, clipped narrow-card buttons, peek mascots sliced by <code>overflow:hidden</code>, and black WebGL frames missing <code>preserveDrawingBuffer</code>.</div>
     </div>
@@ -741,7 +778,7 @@ date: 2026-12-13
         <text x="312" y="160" font-size="12" fill="var(--ink-2)">· icon: corner Miu-F + miulab.ai</text>
         <text x="312" y="180" font-size="12" fill="var(--ink-2)">· bubble: inline green MIU badge</text>
         <text x="312" y="200" font-size="12" fill="var(--ink-2)">· peek: bottom cat + green bubble</text>
-        <text x="312" y="218" font-size="11" fill="var(--good)" font-weight="600">→ Auto cursor/touch eye tracking</text>
+        <text x="312" y="218" font-size="11" fill="var(--ink)" font-weight="600">→ Auto cursor/touch eye tracking</text>
 
         <rect x="518" y="114" width="206" height="114" rx="8" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.2"/>
         <text x="532" y="138" font-size="12.5" font-weight="700" font-family="var(--mono)" fill="var(--ink)">save / qr / shrink</text>
@@ -820,10 +857,10 @@ date: 2026-12-13
           <text x="0" y="18" font-size="12.5" font-weight="700" fill="var(--ink)">1. iOS WebView Game FPS</text>
           <text x="0" y="36" font-size="11" fill="var(--mute)">Per-frame shadowBlur/clip vs offscreen cache</text>
           <text x="0" y="68" font-size="12" fill="var(--ink-2)">Before (per-frame filters)</text>
-          <rect x="0" y="75" width="68" height="22" rx="3" fill="var(--bad)" opacity="0.65"/>
-          <text x="76" y="91" font-size="12" font-weight="700" font-family="var(--mono)" fill="var(--bad)">~15 fps (stutters)</text>
+          <rect x="0" y="75" width="68" height="22" rx="3" fill="var(--oat)" opacity="0.65"/>
+          <text x="76" y="91" font-size="12" font-weight="700" font-family="var(--mono)" fill="var(--oat)">~15 fps (stutters)</text>
           <text x="0" y="124" font-size="12" fill="var(--ink-2)">After (offscreen drawImage)</text>
-          <rect x="0" y="131" width="272" height="22" rx="3" fill="var(--good)"/>
+          <rect x="0" y="131" width="272" height="22" rx="3" fill="var(--ink)"/>
           <text x="10" y="146" font-size="12" font-weight="700" font-family="var(--mono)" fill="#FFFFFF">60 fps (locked)</text>
         </g>
 
@@ -833,11 +870,11 @@ date: 2026-12-13
           <text x="0" y="18" font-size="12.5" font-weight="700" fill="var(--ink)">2. Highlight-to-Annotate Latency</text>
           <text x="0" y="36" font-size="11" fill="var(--mute)">240ms debounce + blocking await vs instant</text>
           <text x="0" y="68" font-size="12" fill="var(--ink-2)">Before (debounce + network wait)</text>
-          <rect x="0" y="75" width="272" height="22" rx="3" fill="var(--bad)" opacity="0.65"/>
+          <rect x="0" y="75" width="272" height="22" rx="3" fill="var(--oat)" opacity="0.65"/>
           <text x="10" y="90" font-size="12" font-weight="700" font-family="var(--mono)" fill="#FFFFFF">~1,140 ms (feels frozen)</text>
           <text x="0" y="124" font-size="12" fill="var(--ink-2)">After (mouseup + sync name)</text>
-          <rect x="0" y="131" width="8" height="22" rx="2" fill="var(--good)"/>
-          <text x="16" y="146" font-size="12" font-weight="700" font-family="var(--mono)" fill="var(--good)">11 ms pill / 1.6 ms sheet</text>
+          <rect x="0" y="131" width="8" height="22" rx="2" fill="var(--ink)"/>
+          <text x="16" y="146" font-size="12" font-weight="700" font-family="var(--mono)" fill="var(--ink)">11 ms pill / 1.6 ms sheet</text>
         </g>
 
         <line x1="652" y1="6" x2="652" y2="176" stroke="var(--line)"/>
@@ -846,11 +883,11 @@ date: 2026-12-13
           <text x="0" y="18" font-size="12.5" font-weight="700" fill="var(--ink)">3. Per-Photo Mobile Payload</text>
           <text x="0" y="36" font-size="11" fill="var(--mute)">Raw PNG/JPG vs automated WebP shrink</text>
           <text x="0" y="68" font-size="12" fill="var(--ink-2)">Before (raw assets)</text>
-          <rect x="0" y="75" width="272" height="22" rx="3" fill="var(--bad)" opacity="0.65"/>
+          <rect x="0" y="75" width="272" height="22" rx="3" fill="var(--oat)" opacity="0.65"/>
           <text x="10" y="90" font-size="12" font-weight="700" font-family="var(--mono)" fill="#FFFFFF">~1,480 KB / image</text>
           <text x="0" y="124" font-size="12" fill="var(--ink-2)">After (WebP + auto-relinked)</text>
-          <rect x="0" y="131" width="16" height="22" rx="2" fill="var(--good)"/>
-          <text x="24" y="146" font-size="12" font-weight="700" font-family="var(--mono)" fill="var(--good)">~65 KB (-95%)</text>
+          <rect x="0" y="131" width="16" height="22" rx="2" fill="var(--ink)"/>
+          <text x="24" y="146" font-size="12" font-weight="700" font-family="var(--mono)" fill="var(--ink)">~65 KB (-95%)</text>
         </g>
       </svg>
     </div>
